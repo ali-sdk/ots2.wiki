@@ -83,3 +83,13 @@ API design:
 ```js
 ots.query('show tables');
 ```
+
+## DescribeTable
+
+```sql
+desc tbl
+```
+
+```js
+ots.query('desc tbl');
+```
