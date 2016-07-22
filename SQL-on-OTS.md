@@ -20,6 +20,44 @@ API design:
 ots.query(sql, filter);
 ```
 
+## CreateTable
+
+```protobuf
+message CreateTableRequest {
+    required TableMeta table_meta = 1;
+    required ReservedThroughput reserved_throughput = 2;
+}
+
+message TableMeta {
+    required string table_name = 1;
+    repeated ColumnSchema primary_key = 2;
+}
+
+message ColumnSchema {
+    required string name = 1;
+    required ColumnType type = 2;
+}
+
+enum ColumnType {
+    INF_MIN = 0;
+    INF_MAX = 1;
+    INTEGER = 2;
+    STRING = 3;
+    BOOLEAN = 4;
+    DOUBLE = 5;
+    BINARY = 6;
+}
+
+message ReservedThroughput {
+    required CapacityUnit capacity_unit = 1;
+}
+
+message CapacityUnit {
+    optional int32 read = 1;
+    optional int32 write = 2;
+}
+```
+
 ```sql
 CREATE TABLE tbl {
   pk1 type,
@@ -35,7 +73,7 @@ CREATE TABLE tbl {
 message ListTableRequest {
 }
 ```
-
+=>
 ```sql
 show tables
 ```
