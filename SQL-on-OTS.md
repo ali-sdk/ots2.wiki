@@ -28,3 +28,20 @@ CREATE TABLE tbl {
   ...
 }
 ```
+
+## ListTable
+
+```protobuf
+message ListTableRequest {
+}
+```
+
+```sql
+show tables
+```
+
+API design:
+
+```js
+ots.query('show tables');
+```
